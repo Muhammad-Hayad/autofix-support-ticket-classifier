@@ -1,0 +1,121 @@
+ticket_id,customer_name,vehicle,ticket_text,category,cleaned_text
+AF-1001,Ahmed Khan,Suzuki Alto 2021,My Alto engine is overheating after driving for 15 minutes.,engine,my alto engine is overheating after driving for 15 minutes.
+AF-1002,Bilal Ahmed,Toyota Corolla 2018,"Engine light on, car drives fine. Please check it.",engine,"engine light on, car drives fine. please check it."
+AF-1003,Usman Ali,Honda City 2020,Car takes two or three attempts to start in the morning.,engine,car takes two or three attempts to start in the morning.
+AF-1004,Hassan Raza,Suzuki Cultus 2019,There is a knocking sound from the engine when I accelerate.,engine,there is a knocking sound from the engine when i accelerate.
+AF-1005,Saad Malik,Honda Civic 2017,Engine power has dropped and the car struggles uphill.,engine,engine power has dropped and the car struggles uphill.
+AF-1006,Omar Farooq,Toyota Yaris 2022,White smoke is coming from the exhaust and coolant keeps reducing.,engine,white smoke is coming from the exhaust and coolant keeps reducing.
+AF-1007,Kamran Shah,Suzuki Wagon R 2018,Check engine light started blinking while driving.,engine,check engine light started blinking while driving.
+AF-1008,Farhan Iqbal,Toyota Corolla 2016,Engine vibrates badly when the car is stopped at a signal.,engine,engine vibrates badly when the car is stopped at a signal.
+AF-1009,Imran Bashir,Honda City 2015,My car is using too much engine oil and there is smoke.,engine,my car is using too much engine oil and there is smoke.
+AF-1010,Waqar Hussain,Suzuki Mehran 2012,Engine makes a loud rattling noise on cold start.,engine,engine makes a loud rattling noise on cold start.
+AF-1011,Ali Hassan,Toyota Corolla 2021,Temperature needle goes near red when stuck in traffic.,engine,temperature needle goes near red when stuck in traffic.
+AF-1012,Shahzaib Khan,Honda Civic 2019,Engine misses and jerks when I press the accelerator.,engine,engine misses and jerks when i press the accelerator.
+AF-1013,Asad Mehmood,Suzuki Alto 2023,Engine light came on yesterday but no other issue noticed.,engine,engine light came on yesterday but no other issue noticed.
+AF-1014,Usama Tariq,Toyota Vitz 2014,Car stalls suddenly while idling at low RPM.,engine,car stalls suddenly while idling at low rpm.
+AF-1015,Zain Abbas,Honda City 2018,There is a burning smell from the engine bay after a long drive.,engine,there is a burning smell from the engine bay after a long drive.
+AF-1016,Noman Akhtar,Suzuki Swift 2020,Engine starts but switches off after a few seconds.,engine,engine starts but switches off after a few seconds.
+AF-1017,Arslan Javed,Toyota Corolla 2015,Coolant is leaking and engine temperature keeps rising.,engine,coolant is leaking and engine temperature keeps rising.
+AF-1018,Rehan Siddiqui,Honda Civic 2021,"Engine making tik tik sound, specially when accelerating.",engine,"engine making tik tik sound, specially when accelerating."
+AF-1019,Adnan Qureshi,Suzuki Cultus 2022,Pickup is very weak and engine feels like it is struggling.,engine,pickup is very weak and engine feels like it is struggling.
+AF-1020,Faisal Mahmood,Toyota Yaris 2023,Check engine warning appeared on dashboard. Need diagnostic scan.,engine,check engine warning appeared on dashboard. need diagnostic scan.
+AF-1021,Muhammad Ahsan,Honda City 2019,Brake pedal feels soft and goes down too far.,brakes,brake pedal feels soft and goes down too far.
+AF-1022,Saif Ullah,Toyota Corolla 2017,There is a loud squeaking sound whenever I apply brakes.,brakes,there is a loud squeaking sound whenever i apply brakes.
+AF-1023,Haroon Malik,Suzuki Alto 2022,Car takes longer to stop even when I press the brake hard.,brakes,car takes longer to stop even when i press the brake hard.
+AF-1024,Talha Nadeem,Honda Civic 2018,Brake warning light is showing on the dashboard.,brakes,brake warning light is showing on the dashboard.
+AF-1025,Rizwan Ahmed,Suzuki Cultus 2016,Need front brake pads replaced. They are making noise.,brakes,need front brake pads replaced. they are making noise.
+AF-1026,Shehryar Khan,Toyota Yaris 2021,Steering shakes when braking at high speed.,brakes,steering shakes when braking at high speed.
+AF-1027,Abdul Rehman,Honda City 2016,Brake oil level keeps going down. Please inspect.,brakes,brake oil level keeps going down. please inspect.
+AF-1028,Shahid Iqbal,Suzuki Wagon R 2019,Rear brakes are grinding when I stop the car.,brakes,rear brakes are grinding when i stop the car.
+AF-1029,Usman Rafiq,Toyota Corolla 2020,Brake pedal feels hard and stopping is difficult.,brakes,brake pedal feels hard and stopping is difficult.
+AF-1030,Ahmad Nawaz,Honda Civic 2022,ABS warning light came on while driving.,brakes,abs warning light came on while driving.
+AF-1031,Kashif Mehmood,Suzuki Mehran 2013,Brake pads are finished and metal noise is coming.,brakes,brake pads are finished and metal noise is coming.
+AF-1032,Saad Hussain,Toyota Vitz 2015,Car pulls towards left when I apply brakes.,brakes,car pulls towards left when i apply brakes.
+AF-1033,Umair Shah,Honda City 2021,There is vibration in brake pedal during stopping.,brakes,there is vibration in brake pedal during stopping.
+AF-1034,Shahzaib Ali,Suzuki Swift 2018,Handbrake is not holding the car on a slope.,brakes,handbrake is not holding the car on a slope.
+AF-1035,Salman Tariq,Toyota Corolla 2014,"Brake pedal goes almost to the floor, kindly check urgently.",brakes,"brake pedal goes almost to the floor, kindly check urgently."
+AF-1036,Bilal Raza,Honda Civic 2017,Front wheel makes a grinding sound when braking.,brakes,front wheel makes a grinding sound when braking.
+AF-1037,Asif Khan,Suzuki Alto 2020,Brake light stays on even after releasing handbrake.,brakes,brake light stays on even after releasing handbrake.
+AF-1038,Farooq Ahmed,Toyota Yaris 2022,Brakes are making a chir chir sound at low speed.,brakes,brakes are making a chir chir sound at low speed.
+AF-1039,Imad Bashir,Honda City 2018,Brake fluid is leaking near the rear wheel.,brakes,brake fluid is leaking near the rear wheel.
+AF-1040,Naveed Akram,Suzuki Cultus 2021,ABS light and brake warning appeared together.,brakes,abs light and brake warning appeared together.
+AF-1041,Ahmed Raza,Suzuki Alto 2020,Battery is getting weak and car does not start easily.,electrical,battery is getting weak and car does not start easily.
+AF-1042,Salman Khan,Toyota Corolla 2019,Alternator is not charging the battery properly.,electrical,alternator is not charging the battery properly.
+AF-1043,Usman Javed,Honda City 2017,"Self start is not working, only a clicking sound comes.",electrical,"self start is not working, only a clicking sound comes."
+AF-1044,Bilal Hussain,Suzuki Cultus 2021,Headlights are very dim even after changing bulbs.,electrical,headlights are very dim even after changing bulbs.
+AF-1045,Kamran Ali,Toyota Yaris 2022,Battery gets discharged overnight.,electrical,battery gets discharged overnight.
+AF-1046,Farhan Ahmed,Honda Civic 2018,Power windows stopped working on driver side.,electrical,power windows stopped working on driver side.
+AF-1047,Imran Shah,Suzuki Wagon R 2019,Dashboard lights flicker while driving.,electrical,dashboard lights flicker while driving.
+AF-1048,Hassan Raza,Toyota Corolla 2016,Car battery light turns on after starting the engine.,electrical,car battery light turns on after starting the engine.
+AF-1049,Adnan Malik,Honda City 2020,"Horn suddenly stopped working, please inspect wiring.",electrical,"horn suddenly stopped working, please inspect wiring."
+AF-1050,Saad Iqbal,Suzuki Swift 2018,Battery is new but car still needs a jump start every morning.,electrical,battery is new but car still needs a jump start every morning.
+AF-1051,Waqar Ahmed,Toyota Vitz 2015,Left indicator is not blinking properly.,electrical,left indicator is not blinking properly.
+AF-1052,Arslan Khan,Honda Civic 2021,Central locking is not responding with remote.,electrical,central locking is not responding with remote.
+AF-1053,Rehan Ali,Suzuki Alto 2023,Alternator belt is fine but battery keeps losing charge.,electrical,alternator belt is fine but battery keeps losing charge.
+AF-1054,Asad Mahmood,Toyota Corolla 2017,Starter motor makes grinding noise when starting.,electrical,starter motor makes grinding noise when starting.
+AF-1055,Noman Tariq,Honda City 2019,AC blower and cabin lights stopped working together.,electrical,ac blower and cabin lights stopped working together.
+AF-1056,Shahid Hussain,Suzuki Mehran 2012,Wiring near the fuse box looks burnt.,electrical,wiring near the fuse box looks burnt.
+AF-1057,Faisal Khan,Toyota Yaris 2021,"Car does not crank, battery terminals are clean.",electrical,"car does not crank, battery terminals are clean."
+AF-1058,Umair Raza,Honda Civic 2016,Rear lights are not working after rain.,electrical,rear lights are not working after rain.
+AF-1059,Kashif Ali,Suzuki Cultus 2022,Battery warning comes and goes while driving.,electrical,battery warning comes and goes while driving.
+AF-1060,Abdul Rehman,Toyota Corolla 2020,Remote key works sometimes and sometimes not.,electrical,remote key works sometimes and sometimes not.
+AF-1061,Ahmed Khan,Toyota Corolla 2020,Need complete periodic service and oil change.,maintenance,need complete periodic service and oil change.
+AF-1062,Bilal Ahmed,Honda City 2019,Please change engine oil and oil filter.,maintenance,please change engine oil and oil filter.
+AF-1063,Usman Ali,Suzuki Alto 2022,Car has completed 5000 km. Due for routine service.,maintenance,car has completed 5000 km. due for routine service.
+AF-1064,Hassan Raza,Suzuki Cultus 2018,Need air filter and cabin filter replacement.,maintenance,need air filter and cabin filter replacement.
+AF-1065,Saad Malik,Toyota Yaris 2021,Please check all fluids and perform general inspection.,maintenance,please check all fluids and perform general inspection.
+AF-1066,Omar Farooq,Honda Civic 2017,Need regular maintenance before travelling to Lahore.,maintenance,need regular maintenance before travelling to lahore.
+AF-1067,Kamran Shah,Suzuki Wagon R 2020,"Oil change karwana hai, please tell me available time.",maintenance,"oil change karwana hai, please tell me available time."
+AF-1068,Farhan Iqbal,Toyota Corolla 2016,"Due for scheduled service. No specific problem, just routine checkup.",maintenance,"due for scheduled service. no specific problem, just routine checkup."
+AF-1069,Imran Bashir,Honda City 2021,Please replace engine oil and service the vehicle.,maintenance,please replace engine oil and service the vehicle.
+AF-1070,Waqar Hussain,Suzuki Swift 2019,Need coolant level check and routine maintenance.,maintenance,need coolant level check and routine maintenance.
+AF-1071,Ali Hassan,Toyota Vitz 2015,Can you inspect the car and do normal periodic service?,maintenance,can you inspect the car and do normal periodic service?
+AF-1072,Shahzaib Khan,Honda Civic 2020,Air filter needs changing during scheduled service.,maintenance,air filter needs changing during scheduled service.
+AF-1073,Asad Mehmood,Suzuki Alto 2023,First service is due. Please book a maintenance appointment.,maintenance,first service is due. please book a maintenance appointment.
+AF-1074,Usama Tariq,Toyota Corolla 2018,"Need oil filter, air filter and engine oil replacement.",maintenance,"need oil filter, air filter and engine oil replacement."
+AF-1075,Zain Abbas,Honda City 2017,Please check tyre pressure and all fluid levels during routine service.,maintenance,please check tyre pressure and all fluid levels during routine service.
+AF-1076,Noman Akhtar,Suzuki Cultus 2021,"Gaari ki normal servicing karwani hai, koi issue nahi hai.",maintenance,"gaari ki normal servicing karwani hai, koi issue nahi hai."
+AF-1077,Arslan Javed,Toyota Yaris 2022,Scheduled maintenance is due this week.,maintenance,scheduled maintenance is due this week.
+AF-1078,Rehan Siddiqui,Honda Civic 2019,Please perform general inspection and replace cabin filter.,maintenance,please perform general inspection and replace cabin filter.
+AF-1079,Adnan Qureshi,Suzuki Wagon R 2018,Need a routine oil change before my long journey.,maintenance,need a routine oil change before my long journey.
+AF-1080,Faisal Mahmood,Toyota Corolla 2021,"Regular service required, car is running normally.",maintenance,"regular service required, car is running normally."
+AF-1081,Muhammad Ahsan,Toyota Corolla 2017,"Gear shifts are very hard, especially from first to second.",transmission,"gear shifts are very hard, especially from first to second."
+AF-1082,Saif Ullah,Honda City 2019,Automatic gearbox jerks when changing gears.,transmission,automatic gearbox jerks when changing gears.
+AF-1083,Haroon Malik,Suzuki Alto 2021,Clutch pedal has become very hard to press.,transmission,clutch pedal has become very hard to press.
+AF-1084,Talha Nadeem,Toyota Yaris 2022,RPM increases but car does not pick up speed properly.,transmission,rpm increases but car does not pick up speed properly.
+AF-1085,Rizwan Ahmed,Honda Civic 2018,Gear slips out while driving.,transmission,gear slips out while driving.
+AF-1086,Shehryar Khan,Suzuki Cultus 2016,Reverse gear is difficult to engage.,transmission,reverse gear is difficult to engage.
+AF-1087,Abdul Rehman,Toyota Corolla 2020,Transmission oil is leaking underneath the car.,transmission,transmission oil is leaking underneath the car.
+AF-1088,Shahid Iqbal,Honda City 2015,Car vibrates when shifting from park to drive.,transmission,car vibrates when shifting from park to drive.
+AF-1089,Usman Rafiq,Suzuki Swift 2019,Clutch is slipping and engine revs without proper acceleration.,transmission,clutch is slipping and engine revs without proper acceleration.
+AF-1090,Ahmad Nawaz,Toyota Vitz 2014,Automatic transmission takes time to engage reverse.,transmission,automatic transmission takes time to engage reverse.
+AF-1091,Kashif Mehmood,Honda Civic 2021,Gearbox makes a whining noise at higher speeds.,transmission,gearbox makes a whining noise at higher speeds.
+AF-1092,Saad Hussain,Suzuki Wagon R 2018,Clutch pedal stays down and does not return properly.,transmission,clutch pedal stays down and does not return properly.
+AF-1093,Umair Shah,Toyota Corolla 2016,Gear changes are jerky after the car warms up.,transmission,gear changes are jerky after the car warms up.
+AF-1094,Shahzaib Ali,Honda City 2022,Manual gear lever is stuck and gears are not engaging.,transmission,manual gear lever is stuck and gears are not engaging.
+AF-1095,Salman Tariq,Suzuki Mehran 2012,Clutch makes noise when I press the pedal.,transmission,clutch makes noise when i press the pedal.
+AF-1096,Bilal Raza,Toyota Yaris 2021,Transmission warning light appeared on dashboard.,transmission,transmission warning light appeared on dashboard.
+AF-1097,Asif Khan,Honda Civic 2017,"Car moves slowly even when I accelerate, gearbox feels like slipping.",transmission,"car moves slowly even when i accelerate, gearbox feels like slipping."
+AF-1098,Farooq Ahmed,Suzuki Cultus 2020,Gear shifting is hard and there is a burning smell near clutch.,transmission,gear shifting is hard and there is a burning smell near clutch.
+AF-1099,Imad Bashir,Toyota Corolla 2019,Automatic gear gets stuck in one gear sometimes.,transmission,automatic gear gets stuck in one gear sometimes.
+AF-1100,Naveed Akram,Honda City 2018,Clutch is making a grinding sound when changing gears.,transmission,clutch is making a grinding sound when changing gears.
+AF-1101,Ahmed Raza,Suzuki Alto 2022,What time does your workshop open tomorrow?,other,what time does your workshop open tomorrow?
+AF-1102,Salman Khan,Toyota Corolla 2019,Can I book an appointment for Saturday morning?,other,can i book an appointment for saturday morning?
+AF-1103,Usman Javed,Honda City 2017,Please share your workshop location.,other,please share your workshop location.
+AF-1104,Bilal Hussain,Suzuki Cultus 2021,How much do you charge for a general inspection?,other,how much do you charge for a general inspection?
+AF-1105,Kamran Ali,Toyota Yaris 2022,Is your workshop open on Sunday?,other,is your workshop open on sunday?
+AF-1106,Farhan Ahmed,Honda Civic 2018,I left my car yesterday. Can you tell me its repair status?,other,i left my car yesterday. can you tell me its repair status?
+AF-1107,Imran Shah,Suzuki Wagon R 2019,Need to reschedule my appointment to Monday.,other,need to reschedule my appointment to monday.
+AF-1108,Hassan Raza,Toyota Corolla 2016,Do you accept payment through bank transfer?,other,do you accept payment through bank transfer?
+AF-1109,Adnan Malik,Honda City 2020,Can you send me an estimate before I visit?,other,can you send me an estimate before i visit?
+AF-1110,Saad Iqbal,Suzuki Swift 2018,Workshop ka contact number share kar dein please.,other,workshop ka contact number share kar dein please.
+AF-1111,Waqar Ahmed,Toyota Vitz 2015,I want to confirm my booking for tomorrow.,other,i want to confirm my booking for tomorrow.
+AF-1112,Arslan Khan,Honda Civic 2021,Do you provide a pickup and drop service?,other,do you provide a pickup and drop service?
+AF-1113,Rehan Ali,Suzuki Alto 2023,Please tell me your labour charges.,other,please tell me your labour charges.
+AF-1114,Asad Mahmood,Toyota Corolla 2017,Can I get an appointment after 4 pm?,other,can i get an appointment after 4 pm?
+AF-1115,Noman Tariq,Honda City 2019,I need a copy of my previous service invoice.,other,i need a copy of my previous service invoice.
+AF-1116,Shahid Hussain,Suzuki Mehran 2012,Are spare parts included in your service package?,other,are spare parts included in your service package?
+AF-1117,Faisal Khan,Toyota Yaris 2021,Please confirm whether my car is ready for collection.,other,please confirm whether my car is ready for collection.
+AF-1118,Umair Raza,Honda Civic 2016,Do you offer a discount for returning customers?,other,do you offer a discount for returning customers?
+AF-1119,Kashif Ali,Suzuki Cultus 2022,I want to cancel my appointment for today.,other,i want to cancel my appointment for today.
+AF-1120,Abdul Rehman,Toyota Corolla 2020,Can you share the available service packages and prices?,other,can you share the available service packages and prices?

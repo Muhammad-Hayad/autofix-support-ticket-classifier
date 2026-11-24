@@ -35,7 +35,7 @@ The initial classification system uses six categories.
 
 Each ticket receives one primary category based on the customer's main reason for contacting the workshop.
 
-- **Engine:** Engine faults, warning lights, or suspected engine problems requiring diagnosis belong to `engine`, even if the customer says the vehicle drives normally. For example, "engine light on, car drives fine" is an engine diagnostic request.
+- **Engine:** Engine faults, warning lights, or suspected engine problems requiring diagnosis belong to `engine`, even if the customer says the vehicle drives normally.
 - **Brakes:** Problems involving braking performance, brake components, or brake-system warnings belong to `brakes`.
 - **Electrical:** Battery, alternator, starter motor, wiring, and lighting problems belong to `electrical`.
 - **Maintenance:** Routine or preventive servicing belongs to `maintenance` when no active fault or warning is the main reason for the visit.
@@ -45,6 +45,8 @@ Each ticket receives one primary category based on the customer's main reason fo
 ### Engine vs. Maintenance Boundary
 
 Tickets reporting an engine warning light or suspected engine fault are labelled `engine`, even when the customer says the car drives normally.
+
+For example, "engine light on, car drives fine" is an engine diagnostic request.
 
 Tickets requesting routine servicing without an active fault or warning as the main concern are labelled `maintenance`.
 
@@ -60,19 +62,19 @@ When a ticket mentions more than one problem, assign the category corresponding 
 
 ## Dataset
 
-The project will use realistic automotive workshop support tickets with Pakistani customer names and vehicle details.
+The project uses synthetic automotive workshop support tickets with Pakistani customer names and vehicle details.
 
-The dataset will include:
+The dataset includes:
 
 - Ticket ID
 - Customer name
 - Vehicle information
-- Customer's ticket description
+- Customer's original ticket description
 - Assigned category
 
-Sample records will be synthetic and created for development and testing.
+The original dataset and prepared dataset are stored separately to preserve the original ticket information.
 
-The original dataset and prepared dataset will be kept separately to preserve the original ticket information.
+The initial dataset contains 120 labelled tickets distributed equally across six categories.
 
 ## Project Structure
 
@@ -81,15 +83,104 @@ autofix-support-ticket-classifier/
 │
 ├── data/
 │   ├── raw/
+│   │   └── tickets.csv
 │   └── processed/
+│       └── tickets_cleaned.csv
 │
 ├── src/
+│   ├── validate_dataset.py
+│   └── clean_tickets.py
 │
 ├── tests/
+│   └── test_clean_tickets.py
 │
 ├── .gitignore
-└── README.md
+├── README.md
+└── requirements.txt
 ```
+
+## Setup and Installation
+
+Create and activate a Python virtual environment.
+
+```bash
+python -m venv .venv
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Install the project dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Dataset Validation
+
+Run the dataset validation script:
+
+```bash
+python src/validate_dataset.py
+```
+
+The script checks:
+
+- CSV column structure
+- Total ticket count
+- Missing values
+- Duplicate ticket IDs
+- Category distribution
+- Valid category labels
+
+## Text Cleaning
+
+Run the text-cleaning script:
+
+```bash
+python src/clean_tickets.py
+```
+
+The script preserves the original ticket descriptions and generates a separate cleaned dataset at:
+
+`data/processed/tickets_cleaned.csv`
+
+The cleaning process normalizes Unicode text, converts text to lowercase, and removes unnecessary whitespace.
+
+## Running Tests
+
+Run the automated tests:
+
+```bash
+python -m pytest -v
+```
+
+The current tests cover:
+
+- Lowercase conversion
+- Whitespace normalization
+- Empty input handling
+- Whitespace-only input handling
+
+## Technologies
+
+### Currently Used
+
+- Python 3.11
+- CSV
+- Regular Expressions
+- Pytest
+
+### Planned Technologies
+
+- Pandas
+- Scikit-learn
+- Natural Language Processing
+- Machine Learning
+- Flask for prediction API development
 
 ## Design Decisions and Trade-offs
 
@@ -103,15 +194,8 @@ If future workshop data shows a sufficient number of booking-related tickets, a 
 
 The classification decision is based on the primary reason for the customer's contact rather than isolated keywords. This helps maintain consistent labels when a ticket mentions multiple issues.
 
-## Technologies
-
-- Python
-- Pandas
-- Scikit-learn
-- Natural Language Processing
-- Machine Learning
-- Flask (for prediction API development)
-
 ## Project Status
 
-The project is under development. The initial category definitions and labelling rules have been established. Dataset preparation, text processing, model development, evaluation, and API implementation will be incorporated into this repository as the system develops.
+The initial labelled dataset, dataset validation, text-cleaning process, and automated cleaning tests are implemented.
+
+The project is being developed as a complete support-ticket classification system, with text feature extraction, model development, evaluation, and prediction API capabilities planned for subsequent development.
