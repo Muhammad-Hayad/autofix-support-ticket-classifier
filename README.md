@@ -306,6 +306,14 @@ TF-IDF was selected because it provides a straightforward and interpretable way 
 
 Both unigrams and bigrams are included so the system can recognize individual terms as well as meaningful phrases.
 
+### Word-Level TF-IDF vs. Character-Level N-Grams
+
+I chose word-level TF-IDF with unigrams and bigrams instead of character-level n-grams for the initial feature extraction.
+
+This approach produces fewer dimensions and makes the extracted features easier to inspect and explain to the workshop client. However, it may be less effective at handling spelling mistakes, typos, and variations in how customers write technical terms.
+
+Character-level n-grams could help with these variations, but they may increase feature dimensionality and complexity. I have therefore deferred them until their benefits can be evaluated using a larger dataset.
+
 ### Preventing Data Leakage
 
 The vectorizer is fitted only on training data and then used to transform testing data.
