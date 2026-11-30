@@ -74,7 +74,7 @@ The dataset includes:
 
 The original dataset and prepared dataset are stored separately to preserve the original ticket information.
 
-The initial dataset contains 120 labelled tickets distributed equally across six categories.
+The initial dataset contains 120 labelled tickets distributed equally across six categories, with 20 tickets per category.
 
 ## Project Structure
 
@@ -86,7 +86,8 @@ autofix-support-ticket-classifier/
 │   │   └── tickets.csv
 │   └── processed/
 │       ├── tickets_cleaned.csv
-│       └── ticket_features.csv
+│       ├── ticket_features_train.csv
+│       └── ticket_features_test.csv
 │
 ├── src/
 │   ├── validate_dataset.py
@@ -163,18 +164,54 @@ Run the feature extraction script:
 python src/text_features.py
 ```
 
-The script reads `data/processed/tickets_cleaned.csv` and generates:
+The script reads `data/processed/tickets_cleaned.csv`, performs a stratified training/testing split, and generates two separate feature files:
 
-`data/processed/ticket_features.csv`
+- `data/processed/ticket_features_train.csv`
+- `data/processed/ticket_features_test.csv`
 
-The generated CSV contains ticket IDs, category labels, and numerical TF-IDF feature values.
+Each output contains ticket IDs, category labels, and numerical TF-IDF feature values.
+
+### Training and Testing Split
+
+The dataset is divided using an 80/20 stratified split.
+
+- Training data: 96 tickets (80%).
+- Testing data: 24 tickets (20%).
+
+The split uses:
+
+- `test_size=0.20`
+- `stratify=labels`
+- `random_state=42`
+
+Stratification preserves the category distribution across both sets.
+
+| Category | Training Tickets | Testing Tickets |
+|---|---:|---:|
+| `brakes` | 16 | 4 |
+| `electrical` | 16 | 4 |
+| `engine` | 16 | 4 |
+| `maintenance` | 16 | 4 |
+| `other` | 16 | 4 |
+| `transmission` | 16 | 4 |
+| **Total** | **96** | **24** |
+
+### Preventing Data Leakage
+
+The TF-IDF vectorizer is fitted only on the training text using `fit_transform()`.
+
+The testing text is processed using `transform()` with the already-fitted vectorizer.
+
+This ensures that the vocabulary and IDF weights are learned from training data only. Information from the testing data is not used to fit the vectorizer.
+
+Both feature matrices use the same vocabulary and therefore have the same number of columns.
 
 ### TF-IDF Configuration
 
 The vectorizer uses the following settings:
 
 - `ngram_range=(1, 2)`: Extracts individual words (unigrams) and two-word phrases (bigrams).
-- `min_df=1`: Keeps terms that appear in at least one ticket.
+- `min_df=1`: Keeps terms that appear in at least one training ticket.
 - `stop_words=None`: Preserves words such as "not" that can change the meaning of a workshop complaint.
 - `sublinear_tf=True`: Applies logarithmic term-frequency scaling to reduce the impact of repeated words.
 - `lowercase=True`: Keeps text features consistent.
@@ -183,19 +220,28 @@ This configuration helps capture workshop-specific expressions such as "engine w
 
 ### Feature Extraction Results
 
-The initial feature extraction run processed 120 tickets and produced the following measurements:
+The latest feature extraction run produced the following results:
 
 | Measurement | Result |
 |---|---:|
-| Tickets processed | 120 |
-| Unique TF-IDF features | 1,092 |
-| Feature matrix dimensions | 120 × 1,092 |
-| Non-zero values | 1,809 |
-| Matrix sparsity | 98.62% |
+| Total tickets | 120 |
+| Training tickets | 96 |
+| Testing tickets | 24 |
+| Training vocabulary features | 916 |
+| Training matrix dimensions | 96 × 916 |
+| Testing matrix dimensions | 24 × 916 |
 
-High sparsity is expected because each ticket contains only a small portion of the complete vocabulary.
+The vocabulary contains 916 features because it is learned exclusively from the 96 training tickets. Words appearing only in testing data are not added to the vocabulary.
 
-These measurements describe the initial synthetic dataset and may change when the dataset grows or the vectorizer configuration changes.
+### Handling Unseen Words
+
+When the testing data contains words that were not present in the training vocabulary, `TfidfVectorizer` ignores those unknown terms during transformation rather than raising an error.
+
+This means an entirely unfamiliar ticket could produce a feature vector with no non-zero values if none of its words are known to the fitted vocabulary.
+
+An automated test verifies this behaviour.
+
+Character-level n-grams have not been added at this stage. Although they may help identify spelling variations and typos, they can increase the number of dimensions and make the feature representation harder to explain. Their usefulness should be evaluated against the small dataset before adding that complexity.
 
 ## Running Tests
 
@@ -211,15 +257,23 @@ The tests cover:
 - Whitespace normalization
 - Empty input handling
 - Whitespace-only input handling
-- TF-IDF feature matrix generation
+- Training and testing feature matrix generation
 - Unigram and bigram extraction
+- Training-only vectorizer fitting
+- Unseen-word handling
 - Negation preservation
-- Empty ticket-list handling
+- Empty training and testing lists
 - Empty ticket-text handling
 - Punctuation-only input handling
 - Malformed CSV row rejection
 
-The current test suite contains ten tests.
+The current automated test suite contains 12 tests.
+
+Latest test result:
+
+```text
+12 passed
+```
 
 ## Technologies
 
@@ -235,7 +289,7 @@ The current test suite contains ten tests.
 ### Planned
 
 - Machine-learning classification models
-- Model evaluation and error analysis
+- Model evaluation and per-class error analysis
 - Flask for prediction API development
 
 ## Design Decisions and Trade-offs
@@ -252,28 +306,38 @@ TF-IDF was selected because it provides a straightforward and interpretable way 
 
 Both unigrams and bigrams are included so the system can recognize individual terms as well as meaningful phrases.
 
+### Preventing Data Leakage
+
+The vectorizer is fitted only on training data and then used to transform testing data.
+
+This prevents the testing vocabulary and IDF information from influencing feature extraction during evaluation.
+
 ### Preserving Negation and Rare Terms
 
 Stop-word removal is disabled to preserve words such as "not", which can reverse the meaning of a customer complaint.
 
-The minimum document frequency is set to one so potentially important but uncommon workshop terms are not discarded from the small initial dataset.
+The minimum document frequency is set to one so potentially important but uncommon workshop terms are not discarded from the small training dataset.
 
 The trade-off is a larger vocabulary containing some less useful terms.
 
+### Unseen Words and Tokenization
+
+Unknown words are ignored by the fitted word-level TF-IDF vocabulary during transformation. Character n-grams may improve robustness to spelling variations, but they are deferred until their benefits can be evaluated against the additional feature complexity.
+
 ### Feature Storage
 
-The initial feature matrix is exported as a CSV file for easy inspection and compatibility with common data tools.
+The training and testing feature matrices are exported as separate CSV files for easy inspection and compatibility with common data tools.
 
-This uses dense storage, which is manageable for the current 120-ticket dataset but can become inefficient as the vocabulary and dataset grow. Sparse storage may be more suitable for a larger production dataset.
+The matrices are stored in dense CSV format, which is manageable for the current dataset but can become inefficient as the vocabulary and dataset grow. Sparse storage may be more suitable for a larger production dataset.
 
-### Training and Evaluation Consideration
+### Evaluation Considerations
 
-The current feature extraction script fits the vectorizer on the complete dataset for initial feature inspection.
+The dataset is relatively small, with only four testing tickets per category. Overall accuracy alone may not provide enough information about model performance.
 
-For future model training and evaluation, the vectorizer must be fitted only on training data using a Scikit-learn Pipeline. This prevents information from the test data leaking into training.
+Future evaluation should include per-class precision, recall, and F1-score, along with a confusion matrix and error analysis.
 
 ## Project Status
 
-The initial labelled dataset, dataset validation, text cleaning, TF-IDF feature extraction, and automated tests are implemented.
+The initial labelled dataset, dataset validation, text cleaning, stratified train/test splitting, training-only TF-IDF feature extraction, and automated tests are implemented.
 
-The project is being developed as a complete support-ticket classification system, with model training, evaluation, error analysis, and prediction API capabilities planned for subsequent development.
+The project is being developed as a complete support-ticket classification system, with classification model training, evaluation, error analysis, and prediction API capabilities planned for subsequent development.

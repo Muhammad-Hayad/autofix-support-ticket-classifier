@@ -4,14 +4,24 @@ import sys
 from pathlib import Path
 
 from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.model_selection import train_test_split
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 INPUT_FILE = PROJECT_ROOT / "data" / "processed" / "tickets_cleaned.csv"
-OUTPUT_FILE = PROJECT_ROOT / "data" / "processed" / "ticket_features.csv"
+
+TRAIN_OUTPUT_FILE = (
+    PROJECT_ROOT / "data" / "processed" / "ticket_features_train.csv"
+)
+TEST_OUTPUT_FILE = (
+    PROJECT_ROOT / "data" / "processed" / "ticket_features_test.csv"
+)
 
 TEXT_COLUMN = "cleaned_text"
 REQUIRED_COLUMNS = ["ticket_id", "category", TEXT_COLUMN]
+
+TEST_SIZE = 0.20
+RANDOM_STATE = 42
 
 
 def create_vectorizer():
@@ -26,52 +36,66 @@ def create_vectorizer():
     )
 
 
+def extract_features(train_texts, test_texts):
+    """Fit TF-IDF on training text and transform testing text."""
 
-def extract_features(texts):
-    """Convert a collection of ticket texts into numerical TF-IDF features."""
+    if not train_texts:
+        raise ValueError("No training ticket texts provided.")
 
-    if not texts:
-        raise ValueError("No ticket texts provided for feature extraction.")
+    if not test_texts:
+        raise ValueError("No testing ticket texts provided.")
 
-    if not all(isinstance(text, str) and text.strip() for text in texts):
-        raise ValueError(
-            "Ticket text cannot be empty. Please provide valid text."
-        )
+    for texts in (train_texts, test_texts):
+        if not all(
+            isinstance(text, str) and text.strip()
+            for text in texts
+        ):
+            raise ValueError(
+                "Ticket text cannot be empty. Please provide valid text."
+            )
 
     vectorizer = create_vectorizer()
 
     try:
-        feature_matrix = vectorizer.fit_transform(texts)
+        train_matrix = vectorizer.fit_transform(train_texts)
+        test_matrix = vectorizer.transform(test_texts)
     except ValueError as error:
         raise ValueError(
-            "No usable words found in the tickets. "
+            "No usable words found in the training tickets. "
             "Please provide meaningful workshop complaint text."
         ) from error
 
-    if feature_matrix.shape[1] == 0:
+    if train_matrix.shape[1] == 0:
         raise ValueError("No usable text features could be extracted.")
 
-    return vectorizer, feature_matrix
+    return vectorizer, train_matrix, test_matrix
 
 
 def load_tickets():
     """Load cleaned workshop tickets from the processed dataset."""
 
     if not INPUT_FILE.exists():
-        raise FileNotFoundError(f"Cleaned dataset not found: {INPUT_FILE}")
+        raise FileNotFoundError(
+            f"Cleaned dataset not found: {INPUT_FILE}"
+        )
 
-    with INPUT_FILE.open("r", encoding="utf-8-sig", newline="") as file:
+    with INPUT_FILE.open(
+        "r", encoding="utf-8-sig", newline=""
+    ) as file:
         reader = csv.DictReader(file)
 
         if reader.fieldnames is None or not all(
-            column in reader.fieldnames for column in REQUIRED_COLUMNS
+            column in reader.fieldnames
+            for column in REQUIRED_COLUMNS
         ):
             raise ValueError("Dataset is missing required columns.")
 
         rows = list(reader)
 
     if not rows:
-        raise ValueError("Dataset is empty. Please provide workshop tickets.")
+        raise ValueError(
+            "Dataset is empty. Please provide workshop tickets."
+        )
 
     for row_number, row in enumerate(rows, start=2):
         if None in row:
@@ -88,14 +112,16 @@ def load_tickets():
     return rows
 
 
-def save_features(rows, feature_matrix, feature_names):
-    """Save ticket metadata and numerical features to a CSV file."""
+def save_features(rows, feature_matrix, feature_names, output_file):
+    """Save ticket metadata and TF-IDF features to a CSV file."""
 
-    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    output_file.parent.mkdir(parents=True, exist_ok=True)
 
     output_columns = REQUIRED_COLUMNS[:2] + list(feature_names)
 
-    with OUTPUT_FILE.open("w", encoding="utf-8", newline="") as file:
+    with output_file.open(
+        "w", encoding="utf-8", newline=""
+    ) as file:
         writer = csv.writer(file)
         writer.writerow(output_columns)
 
@@ -105,29 +131,74 @@ def save_features(rows, feature_matrix, feature_names):
             )
 
 
+def print_category_counts(title, rows):
+    """Display the number of tickets in each category."""
+
+    from collections import Counter
+
+    counts = Counter(row["category"] for row in rows)
+
+    print(f"\n{title}")
+
+    for category, count in sorted(counts.items()):
+        print(f"{category}: {count}")
+
+
 def run_feature_extraction():
-    """Run the complete workshop ticket feature extraction process."""
+    """Split tickets and extract leakage-free TF-IDF features."""
 
     rows = load_tickets()
-    texts = [row[TEXT_COLUMN] for row in rows]
 
-    vectorizer, feature_matrix = extract_features(texts)
+    labels = [row["category"] for row in rows]
+
+    train_rows, test_rows = train_test_split(
+        rows,
+        test_size=TEST_SIZE,
+        stratify=labels,
+        random_state=RANDOM_STATE,
+    )
+
+    train_texts = [row[TEXT_COLUMN] for row in train_rows]
+    test_texts = [row[TEXT_COLUMN] for row in test_rows]
+
+    vectorizer, train_matrix, test_matrix = extract_features(
+        train_texts,
+        test_texts,
+    )
+
     feature_names = vectorizer.get_feature_names_out()
 
-    save_features(rows, feature_matrix, feature_names)
+    save_features(
+        train_rows,
+        train_matrix,
+        feature_names,
+        TRAIN_OUTPUT_FILE,
+    )
 
-    total_values = feature_matrix.shape[0] * feature_matrix.shape[1]
-    sparsity = (
-        1 - feature_matrix.nnz / total_values
-    ) * 100
+    save_features(
+        test_rows,
+        test_matrix,
+        feature_names,
+        TEST_OUTPUT_FILE,
+    )
 
     print("\n========== TF-IDF FEATURE EXTRACTION ==========")
-    print(f"Total tickets: {feature_matrix.shape[0]}")
-    print(f"Unique text features: {feature_matrix.shape[1]}")
-    print(f"Feature matrix shape: {feature_matrix.shape}")
-    print(f"Non-zero values: {feature_matrix.nnz}")
-    print(f"Matrix sparsity: {sparsity:.2f}%")
-    print(f"Output file: {OUTPUT_FILE}")
+    print(f"Total tickets: {len(rows)}")
+    print(f"Training tickets: {len(train_rows)}")
+    print(f"Testing tickets: {len(test_rows)}")
+    print(f"Unique training features: {len(feature_names)}")
+
+    print_category_counts("TRAINING CATEGORY COUNTS", train_rows)
+    print_category_counts("TESTING CATEGORY COUNTS", test_rows)
+
+    print(f"\nTraining matrix shape: {train_matrix.shape}")
+    print(f"Testing matrix shape: {test_matrix.shape}")
+
+    print(f"Training output: {TRAIN_OUTPUT_FILE}")
+    print(f"Testing output: {TEST_OUTPUT_FILE}")
+
+    print("\nVectorizer fitted on training data only.")
+    print("Testing data transformed using the fitted vectorizer.")
     print("\nFeature extraction completed successfully.")
 
 
