@@ -243,6 +243,86 @@ An automated test verifies this behaviour.
 
 Character-level n-grams have not been added at this stage. Although they may help identify spelling variations and typos, they can increase the number of dimensions and make the feature representation harder to explain. Their usefulness should be evaluated against the small dataset before adding that complexity.
 
+## Model Training and Evaluation
+
+### Model Training
+
+Two models were trained and compared:
+
+- **DummyClassifier:** Used as a baseline with the `most_frequent` strategy.
+- **Logistic Regression:** Used as the main support ticket classification model.
+
+The existing stratified 80/20 train-test split was preserved:
+
+- Training set: 96 tickets
+- Testing set: 24 tickets
+- TF-IDF features: 916
+
+The TF-IDF vectorizer was fitted on the training data only and then used to transform the testing data to prevent data leakage.
+
+### Cross-Validation
+
+To evaluate model consistency beyond a single train-test split, 5-fold stratified cross-validation was performed using the 96 training tickets.
+
+A scikit-learn Pipeline was used to combine TF-IDF vectorization and classification. This ensures that the vectorizer is fitted independently within each fold, preventing information leakage between training and validation data.
+
+| Model | Mean Accuracy | Accuracy Range |
+|---|---:|---:|
+| DummyClassifier | 15.63% | 15.00%–15.79% |
+| Logistic Regression | 68.68% | 57.89%–78.95% |
+
+Logistic Regression outperformed the baseline in all five folds.
+
+### Final Holdout Test Evaluation
+
+After cross-validation, both models were evaluated on the separate 24-ticket test set.
+
+| Model | Accuracy | Correct Predictions |
+|---|---:|---:|
+| DummyClassifier | 16.67% | 4/24 |
+| Logistic Regression | 79.17% | 19/24 |
+
+The Logistic Regression model achieved higher accuracy than the baseline on the holdout test set.
+
+### Classification Metrics
+
+The Logistic Regression classification report produced the following results:
+
+| Category | Precision | Recall | F1-Score |
+|---|---:|---:|---:|
+| Brakes | 0.75 | 0.75 | 0.75 |
+| Electrical | 1.00 | 1.00 | 1.00 |
+| Engine | 0.75 | 0.75 | 0.75 |
+| Maintenance | 0.57 | 1.00 | 0.73 |
+| Other | 1.00 | 0.75 | 0.86 |
+| Transmission | 1.00 | 0.50 | 0.67 |
+| **Macro Average** | **0.85** | **0.79** | **0.79** |
+
+The confusion matrix was also used to examine classification errors. Transmission tickets had the lowest recall, while maintenance had lower precision due to incorrect predictions from other categories.
+
+### Model Saving
+
+The trained TF-IDF vectorizer and Logistic Regression classifier were saved together using Joblib:
+
+`models/ticket_classifier.joblib`
+
+The saved bundle contains:
+
+- `vectorizer`
+- `classifier`
+- 
+To regenerate the model, run:
+
+```bash
+python src/train_model.py
+```
+
+### Evaluation Limitations
+
+The dataset contains 120 synthetic support tickets, with only four tickets per category in the holdout test set. Therefore, individual test-set metrics can change significantly with just one incorrect prediction.
+
+Cross-validation provides a broader view of model performance, but the results should still be treated as an initial evaluation rather than evidence of production readiness. Evaluation on a larger dataset containing real workshop tickets would be needed to assess generalization more reliably.
+
 ## Running Tests
 
 Run the complete automated test suite:
@@ -251,29 +331,21 @@ Run the complete automated test suite:
 python -m pytest -v
 ```
 
-The tests cover:
+The project currently contains **25 automated tests** covering:
 
-- Lowercase conversion
-- Whitespace normalization
-- Empty input handling
-- Whitespace-only input handling
-- Training and testing feature matrix generation
-- Unigram and bigram extraction
-- Training-only vectorizer fitting
-- Unseen-word handling
-- Negation preservation
-- Empty training and testing lists
-- Empty ticket-text handling
-- Punctuation-only input handling
-- Malformed CSV row rejection
+- Text cleaning, including lowercase conversion and whitespace normalization.
+- Empty and invalid ticket input handling.
+- TF-IDF feature extraction, including unigram and bigram generation.
+- Training-only vectorizer fitting and unseen-word handling.
+- Negation preservation and punctuation-only input handling.
+- Malformed CSV row rejection.
+- Dataset validation, including missing data and overlapping IDs.
+- Model training and evaluation.
+- Model saving and loading.
+- Main workflow success and missing-file error handling.
 
-The current automated test suite contains 12 tests.
+Latest test result: **25 passed in 3.23 seconds**.
 
-Latest test result:
-
-```text
-12 passed
-```
 
 ## Technologies
 
@@ -283,14 +355,20 @@ Latest test result:
 - CSV
 - Regular Expressions
 - Scikit-learn
-- TF-IDF
+- TF-IDF (unigrams and bigrams)
+- DummyClassifier baseline
+- Logistic Regression
+- Scikit-learn Pipeline
+- Stratified 5-fold Cross-Validation
+- Joblib
 - Pytest
 
 ### Planned
 
-- Machine-learning classification models
-- Model evaluation and per-class error analysis
-- Flask for prediction API development
+- Detailed classification error analysis
+- Flask prediction API development
+- Model card and project handover
+
 
 ## Design Decisions and Trade-offs
 
@@ -340,12 +418,31 @@ The matrices are stored in dense CSV format, which is manageable for the current
 
 ### Evaluation Considerations
 
-The dataset is relatively small, with only four testing tickets per category. Overall accuracy alone may not provide enough information about model performance.
+The dataset is relatively small, with 120 synthetic tickets and only four testing tickets per category. Therefore, individual test-set metrics can change significantly with just one incorrect prediction.
 
-Future evaluation should include per-class precision, recall, and F1-score, along with a confusion matrix and error analysis.
+To address this limitation, 5-fold stratified cross-validation is performed on the training set. The evaluation includes mean accuracy, accuracy range, per-class precision, recall, F1-score, and a confusion matrix.
+
+The results provide an initial assessment of model performance, but further evaluation using a larger dataset of real workshop tickets is necessary to assess generalization reliably.
+
+Detailed classification error analysis remains a planned step.
 
 ## Project Status
 
-The initial labelled dataset, dataset validation, text cleaning, stratified train/test splitting, training-only TF-IDF feature extraction, and automated tests are implemented.
+The following components have been implemented:
 
-The project is being developed as a complete support-ticket classification system, with classification model training, evaluation, error analysis, and prediction API capabilities planned for subsequent development.
+- Dataset generation and validation
+- Text cleaning and preprocessing
+- Stratified train/test splitting
+- Training-only TF-IDF feature extraction
+- DummyClassifier baseline and Logistic Regression training
+- 5-fold stratified cross-validation
+- Holdout test evaluation and classification metrics
+- Model saving using Joblib
+- Automated tests (25 passing)
+
+### Remaining Work
+
+- Detailed classification error analysis
+- Flask prediction API
+- Model card and project handover
+
