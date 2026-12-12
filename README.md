@@ -374,6 +374,20 @@ The analysis was performed on the 24-ticket held-out test set.
 | Misclassified tickets | 5 |
 | Error rate | 20.83% |
 
+### Examples of Misclassified Tickets
+
+The following examples show how the classifier incorrectly assigned categories to some held-out workshop tickets:
+
+| Ticket ID | Ticket Description | Actual Category | Predicted Category | Estimated Impact |
+|---|---|---|---|---|
+| AF-1027 | Brake oil level keeps going down. Please inspect. | `brakes` | `maintenance` | Critical |
+| AF-1095 | Clutch makes noise when I press the pedal. | `transmission` | `brakes` | High |
+| AF-1115 | I need a copy of my previous service invoice. | `other` | `maintenance` | Low |
+
+These examples highlight different classification problems. The brake-related ticket was incorrectly routed to routine maintenance despite its critical estimated impact. The clutch complaint was confused with a braking issue, while an administrative invoice request was incorrectly classified as maintenance.
+
+These impact levels are rule-based estimates derived from the actual ticket categories, not confirmed vehicle damage or measured financial losses.
+
 #### Errors by Actual Category
 
 | Category | Misclassified | Error Rate |
