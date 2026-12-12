@@ -1,0 +1,25 @@
+﻿ticket_id,customer_name,vehicle,ticket_text,actual_category,predicted_category,is_error,impact,impact_reason
+AF-1077,Arslan Javed,Toyota Yaris 2022,Scheduled maintenance is due this week.,maintenance,maintenance,False,None - correct,No routing error; actual and predicted categories match.
+AF-1116,Shahid Hussain,Suzuki Mehran 2012,Are spare parts included in your service package?,other,other,False,None - correct,No routing error; actual and predicted categories match.
+AF-1074,Usama Tariq,Toyota Corolla 2018,"Need oil filter, air filter and engine oil replacement.",maintenance,maintenance,False,None - correct,No routing error; actual and predicted categories match.
+AF-1081,Muhammad Ahsan,Toyota Corolla 2017,"Gear shifts are very hard, especially from first to second.",transmission,transmission,False,None - correct,No routing error; actual and predicted categories match.
+AF-1004,Hassan Raza,Suzuki Cultus 2019,There is a knocking sound from the engine when I accelerate.,engine,engine,False,None - correct,No routing error; actual and predicted categories match.
+AF-1028,Shahid Iqbal,Suzuki Wagon R 2019,Rear brakes are grinding when I stop the car.,brakes,brakes,False,None - correct,No routing error; actual and predicted categories match.
+AF-1041,Ahmed Raza,Suzuki Alto 2020,Battery is getting weak and car does not start easily.,electrical,electrical,False,None - correct,No routing error; actual and predicted categories match.
+AF-1035,Salman Tariq,Toyota Corolla 2014,"Brake pedal goes almost to the floor, kindly check urgently.",brakes,brakes,False,None - correct,No routing error; actual and predicted categories match.
+AF-1018,Rehan Siddiqui,Honda Civic 2021,"Engine making tik tik sound, specially when accelerating.",engine,engine,False,None - correct,No routing error; actual and predicted categories match.
+AF-1075,Zain Abbas,Honda City 2017,Please check tyre pressure and all fluid levels during routine service.,maintenance,maintenance,False,None - correct,No routing error; actual and predicted categories match.
+AF-1093,Umair Shah,Toyota Corolla 2016,Gear changes are jerky after the car warms up.,transmission,transmission,False,None - correct,No routing error; actual and predicted categories match.
+AF-1095,Salman Tariq,Suzuki Mehran 2012,Clutch makes noise when I press the pedal.,transmission,brakes,True,High,Gearbox or clutch complaint may be assigned to the wrong technician.
+AF-1058,Umair Raza,Honda Civic 2016,Rear lights are not working after rain.,electrical,electrical,False,None - correct,No routing error; actual and predicted categories match.
+AF-1042,Salman Khan,Toyota Corolla 2019,Alternator is not charging the battery properly.,electrical,electrical,False,None - correct,No routing error; actual and predicted categories match.
+AF-1104,Bilal Hussain,Suzuki Cultus 2021,How much do you charge for a general inspection?,other,other,False,None - correct,No routing error; actual and predicted categories match.
+AF-1063,Usman Ali,Suzuki Alto 2022,Car has completed 5000 km. Due for routine service.,maintenance,maintenance,False,None - correct,No routing error; actual and predicted categories match.
+AF-1115,Noman Tariq,Honda City 2019,I need a copy of my previous service invoice.,other,maintenance,True,Low,Administrative request may be routed to an unnecessary service queue.
+AF-1007,Kamran Shah,Suzuki Wagon R 2018,Check engine light started blinking while driving.,engine,engine,False,None - correct,No routing error; actual and predicted categories match.
+AF-1027,Abdul Rehman,Honda City 2016,Brake oil level keeps going down. Please inspect.,brakes,maintenance,True,Critical,Potential braking-system safety issue; urgent technician review recommended.
+AF-1052,Arslan Khan,Honda Civic 2021,Central locking is not responding with remote.,electrical,electrical,False,None - correct,No routing error; actual and predicted categories match.
+AF-1009,Imran Bashir,Honda City 2015,My car is using too much engine oil and there is smoke.,engine,maintenance,True,High,Possible engine fault; delayed diagnosis may worsen vehicle damage.
+AF-1087,Abdul Rehman,Toyota Corolla 2020,Transmission oil is leaking underneath the car.,transmission,engine,True,High,Gearbox or clutch complaint may be assigned to the wrong technician.
+AF-1031,Kashif Mehmood,Suzuki Mehran 2013,Brake pads are finished and metal noise is coming.,brakes,brakes,False,None - correct,No routing error; actual and predicted categories match.
+AF-1114,Asad Mahmood,Toyota Corolla 2017,Can I get an appointment after 4 pm?,other,other,False,None - correct,No routing error; actual and predicted categories match.

@@ -87,21 +87,30 @@ autofix-support-ticket-classifier/
 │   └── processed/
 │       ├── tickets_cleaned.csv
 │       ├── ticket_features_train.csv
-│       └── ticket_features_test.csv
+│       ├── ticket_features_test.csv
+│       └── error_analysis.csv
+│
+├── models/
+│   └── ticket_classifier.joblib  (generated locally; ignored by Git)
 │
 ├── src/
 │   ├── validate_dataset.py
 │   ├── clean_tickets.py
-│   └── text_features.py
+│   ├── text_features.py
+│   ├── train_model.py
+│   └── error_analysis.py
 │
 ├── tests/
 │   ├── test_clean_tickets.py
-│   └── test_text_features.py
+│   ├── test_text_features.py
+│   ├── test_train_model.py
+│   └── test_error_analysis.py
 │
 ├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
+
 
 ## Setup and Installation
 
@@ -323,29 +332,105 @@ The dataset contains 120 synthetic support tickets, with only four tickets per c
 
 Cross-validation provides a broader view of model performance, but the results should still be treated as an initial evaluation rather than evidence of production readiness. Evaluation on a larger dataset containing real workshop tickets would be needed to assess generalization more reliably.
 
+
+## Error Analysis
+
+### Running Error Analysis
+
+After training the model, run the error-analysis script:
+
+```bash
+python src/error_analysis.py
+```
+
+The script loads the cleaned ticket dataset, held-out test features, and saved model. It compares actual ticket categories with model predictions.
+
+The analysis reports:
+
+- Total number of tickets analysed.
+- Number and percentage of incorrect predictions.
+- Errors grouped by actual ticket category.
+- Confusion pairs showing actual and predicted categories.
+- Estimated operational impact of misclassified tickets.
+
+### Inspecting the Error Report
+
+The script generates a detailed CSV report at:
+
+`data/processed/error_analysis.csv`
+
+The report includes ticket IDs, customer names, vehicle information, original ticket descriptions, actual categories, predicted categories, error status, estimated impact, and impact explanations.
+
+The CSV can be opened in Excel or inspected using Python or PowerShell.
+
+### Error Analysis Results
+
+The analysis was performed on the 24-ticket held-out test set.
+
+| Measurement | Result |
+|---|---:|
+| Tickets analysed | 24 |
+| Correct predictions | 19 |
+| Misclassified tickets | 5 |
+| Error rate | 20.83% |
+
+#### Errors by Actual Category
+
+| Category | Misclassified | Error Rate |
+|---|---:|---:|
+| `brakes` | 1/4 | 25% |
+| `electrical` | 0/4 | 0% |
+| `engine` | 1/4 | 25% |
+| `maintenance` | 0/4 | 0% |
+| `other` | 1/4 | 25% |
+| `transmission` | 2/4 | 50% |
+
+Transmission had the highest error rate, with two of its four test tickets incorrectly classified.
+
+#### Confusion Pairs
+
+| Actual Category | Predicted Category | Errors |
+|---|---|---:|
+| `transmission` | `brakes` | 1 |
+| `other` | `maintenance` | 1 |
+| `brakes` | `maintenance` | 1 |
+| `engine` | `maintenance` | 1 |
+| `transmission` | `engine` | 1 |
+
+#### Estimated Operational Impact
+
+| Impact Level | Misclassified Tickets |
+|---|---:|
+| Critical | 1 |
+| High | 3 |
+| Medium | 0 |
+| Low | 1 |
+
+These impact levels are estimated using the actual ticket category. They represent potential workshop routing risks, not measured financial losses or confirmed vehicle damage.
+
+A brake-system complaint incorrectly routed to routine maintenance is particularly concerning because it may delay attention to a safety-related issue.
+
+### Limitations
+
+The analysis is based on only 24 synthetic held-out tickets, with four tickets per category. Consequently, one incorrect prediction changes a category's error rate by 25 percentage points.
+
+The operational impact levels are rule-based estimates rather than assessments from actual workshop repair costs or technician feedback.
+
+A larger dataset containing real workshop tickets and expert-reviewed severity labels would be needed for more reliable operational risk assessment.
+
 ## Running Tests
 
-Run the complete automated test suite:
+Run the complete test suite from the project root:
 
 ```bash
 python -m pytest -v
 ```
 
-The project currently contains **25 automated tests** covering:
+The project contains 33 automated tests covering data cleaning, feature extraction, model training, and error analysis.
 
-- Text cleaning, including lowercase conversion and whitespace normalization.
-- Empty and invalid ticket input handling.
-- TF-IDF feature extraction, including unigram and bigram generation.
-- Training-only vectorizer fitting and unseen-word handling.
-- Negation preservation and punctuation-only input handling.
-- Malformed CSV row rejection.
-- Dataset validation, including missing data and overlapping IDs.
-- Model training and evaluation.
-- Model saving and loading.
-- Main workflow success and missing-file error handling.
+Error-analysis tests cover successful predictions, empty or invalid data, missing and duplicate ticket IDs, category mismatches, empty ticket text, and error-summary calculations.
 
-Latest test result: **25 passed in 3.23 seconds**.
-
+Latest test result: **33 passed in 3.10 seconds**.
 
 ## Technologies
 
@@ -365,12 +450,26 @@ Latest test result: **25 passed in 3.23 seconds**.
 
 ### Planned
 
-- Detailed classification error analysis
 - Flask prediction API development
 - Model card and project handover
 
 
 ## Design Decisions and Trade-offs
+
+### Operational Impact Assessment
+
+Misclassified tickets are assigned estimated operational impact levels based on their actual categories.
+
+The system uses the following impact levels:
+
+- Critical: Brakes
+- High: Engine and transmission
+- Medium: Electrical
+- Low: Maintenance and other
+
+Each misclassified ticket also receives an explanation in the error-analysis CSV report.
+
+This approach makes potential workshop routing risks easier to understand and prioritise. The trade-off is that impact is assigned at category level, so individual ticket severity may differ within the same category. These levels are estimates, not measured financial losses or confirmed vehicle damage. Real workshop cost data and expert-reviewed severity labels would be needed for more accurate assessment.
 
 ### Category Design
 
@@ -424,8 +523,6 @@ To address this limitation, 5-fold stratified cross-validation is performed on t
 
 The results provide an initial assessment of model performance, but further evaluation using a larger dataset of real workshop tickets is necessary to assess generalization reliably.
 
-Detailed classification error analysis remains a planned step.
-
 ## Project Status
 
 The following components have been implemented:
@@ -438,11 +535,14 @@ The following components have been implemented:
 - 5-fold stratified cross-validation
 - Holdout test evaluation and classification metrics
 - Model saving using Joblib
-- Automated tests (25 passing)
+- Error analysis by actual ticket category
+- Confusion-pair analysis
+- Estimated operational impact assessment
+- CSV error-analysis report generation
+- Automated tests (33 passing)
 
 ### Remaining Work
 
-- Detailed classification error analysis
 - Flask prediction API
 - Model card and project handover
 
