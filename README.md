@@ -114,23 +114,41 @@ autofix-support-ticket-classifier/
 
 ## Setup and Installation
 
+**Prerequisite:** Python 3.11 is required. Make sure Python 3.11 is installed before proceeding.
+
+Clone the repository and navigate to the project directory.
+
 Create and activate a Python virtual environment.
 
-```bash
-python -m venv .venv
-```
-
-Windows PowerShell:
+**Windows PowerShell:**
 
 ```powershell
+py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install the project dependencies:
+**macOS / Linux:**
 
 ```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+```
+
+Upgrade pip and install the project dependencies:
+
+```bash
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
+
+Verify the Python version:
+
+```bash
+python --version
+```
+
+The expected version is Python 3.11.x.
+
 
 ## Dataset Validation
 
