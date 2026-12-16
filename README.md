@@ -440,12 +440,11 @@ Run the complete test suite from the project root:
 python -m pytest -v
 ```
 
-The project contains 33 automated tests covering data cleaning, feature extraction, model training, and error analysis.
+The project contains 40 automated tests covering data cleaning, feature extraction, model training, error analysis, and API functionality.
 
 Error-analysis tests cover successful predictions, empty or invalid data, missing and duplicate ticket IDs, category mismatches, empty ticket text, and error-summary calculations.
 
-Latest test result: **33 passed in 3.10 seconds**.
-
+Latest test result: **40 passed in 9.17 seconds**.
 ## Technologies
 
 ### Currently Used
@@ -462,10 +461,12 @@ Latest test result: **33 passed in 3.10 seconds**.
 - Joblib
 - Pytest
 
-### Planned
+### Future Improvements
 
-- Flask prediction API development
-- Model card and project handover
+- Deployment to a production hosting environment
+- Evaluation using real workshop ticket data
+- Character-level TF-IDF comparison
+- Production monitoring and prediction feedback
 
 
 ## Design Decisions and Trade-offs
@@ -553,12 +554,16 @@ The following components have been implemented:
 - Confusion-pair analysis
 - Estimated operational impact assessment
 - CSV error-analysis report generation
-- Automated tests (33 passing)
+- Flask prediction API with input validation and error handling
+- Automated tests (40 passing)
+- Model documentation (`model_card.md`)
+- Project handover documentation (`HANDOVER.md`)
+- Screenshots of the main project components
 
 ### Remaining Work
 
-- Flask prediction API
-- Model card and project handover
+- Record and include a short end-to-end project demonstration or provide a verified published result.
+
 
 
 ## Prediction API
@@ -676,7 +681,7 @@ Run the complete project test suite:
 python -m pytest -v
 ```
 
-The API tests cover successful predictions, the health endpoint, missing and empty ticket descriptions, non-string input, and invalid content types.
+The API tests cover successful predictions, the health endpoint, missing and empty ticket descriptions, non-string input, invalid content types, and malformed JSON requests.
 
 ### Design Decision and Trade-off
 

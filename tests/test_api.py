@@ -109,3 +109,18 @@ def test_predict_rejects_non_json_request(client):
 
     assert response.status_code == 400
     assert "application/json" in response.json["error"]
+
+
+def test_predict_rejects_malformed_json(client):
+    """Malformed JSON should return a clear error response."""
+
+    response = client.post(
+        "/predict",
+        data='{"ticket_text": ',
+        content_type="application/json"
+    )
+
+    assert response.status_code == 400
+    assert response.json["error"] == (
+        "Request body must be a valid JSON object."
+    )
