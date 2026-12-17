@@ -709,6 +709,11 @@ Its simple routing and request-handling features are sufficient for this single-
 
 The trade-off is that Flask does not provide automatic API documentation or built-in request validation comparable to frameworks such as FastAPI. Input validation and error handling are therefore implemented explicitly in the API code.
 
+## Project Demo
+
+An end-to-end screen recording demonstrates the complete AutoFix Workshop support ticket classification workflow, including dataset validation, text cleaning, TF-IDF extraction, model training and evaluation, error analysis, automated tests, and Flask API predictions.
+
+**Watch the project demonstration:** [AutoFix Workshop — Project Demo](https://github.com/Muhammad-Hayad/autofix-support-ticket-classifier/releases/tag/v1.0-demo)
 
 ## Project Handover Summary
 
