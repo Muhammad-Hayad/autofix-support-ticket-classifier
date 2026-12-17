@@ -1,28 +1,38 @@
-# AutoFix Workshop â€” Support Ticket Classifier
+# AutoFix Workshop — Support Ticket Classifier
 
 ## Project Handover: Completed Work, Limitations, and Next Steps
 
 ### What Was Done
+
 - Created an end-to-end automotive support ticket classification system.
 - Generated and validated a dataset of 120 synthetic workshop tickets across six categories.
 - Implemented text cleaning and TF-IDF feature extraction.
 - Trained and evaluated a Logistic Regression classifier against a DummyClassifier baseline.
-- Added cross-validation, error analysis, and automated tests (40 passing).
+- Added 5-fold cross-validation, error analysis, and automated tests (40 passing).
 - Developed a Flask REST API for ticket predictions.
+- Added input validation and error handling to the API.
 - Documented installation, setup, usage, screenshots, model results, and design decisions.
-- Recorded and published an end-to-end project demonstration: [Watch the AutoFix Workshop Demo](https://github.com/Muhammad-Hayad/autofix-support-ticket-classifier/releases/tag/v1.0-demo).
+- Created a model card and project handover documentation.
+- Recorded and published an end-to-end project demonstration.
+
+**Project demonstration:** [Watch the AutoFix Workshop Demo](https://github.com/Muhammad-Hayad/autofix-support-ticket-classifier/releases/tag/v1.0-demo)
 
 ### What Was Left Out
+
 - Evaluation using real workshop customer data.
 - Character-level TF-IDF comparison.
-- Production deployment, monitoring, and automated ticket routing.
+- Production deployment and monitoring.
+- Automated ticket routing.
 
 ### What I Would Do Next
+
 - Collect real workshop support tickets and evaluate the model on them.
-- Test performance with spelling mistakes and unfamiliar descriptions.
+- Test performance with spelling mistakes and unfamiliar ticket descriptions.
 - Compare word-level and character-level TF-IDF.
 - Deploy the API after further validation.
 - Introduce human review and prediction monitoring.
+
+---
 
 ## Project Overview
 
@@ -104,37 +114,40 @@ The initial dataset contains 120 labelled tickets distributed equally across six
 
 ```text
 autofix-support-ticket-classifier/
-â”‚
-â”œâ”€â”€ data/
-â”‚   â”œâ”€â”€ raw/
-â”‚   â”‚   â””â”€â”€ tickets.csv
-â”‚   â””â”€â”€ processed/
-â”‚       â”œâ”€â”€ tickets_cleaned.csv
-â”‚       â”œâ”€â”€ ticket_features_train.csv
-â”‚       â”œâ”€â”€ ticket_features_test.csv
-â”‚       â””â”€â”€ error_analysis.csv
-â”‚
-â”œâ”€â”€ models/
-â”‚   â””â”€â”€ ticket_classifier.joblib  (generated locally; ignored by Git)
-â”‚
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ validate_dataset.py
-â”‚   â”œâ”€â”€ clean_tickets.py
-â”‚   â”œâ”€â”€ text_features.py
-â”‚   â”œâ”€â”€ train_model.py
-â”‚   â””â”€â”€ error_analysis.py
-â”‚
-â”œâ”€â”€ tests/
-â”‚   â”œâ”€â”€ test_clean_tickets.py
-â”‚   â”œâ”€â”€ test_text_features.py
-â”‚   â”œâ”€â”€ test_train_model.py
-â”‚   â””â”€â”€ test_error_analysis.py
-â”‚
-â”œâ”€â”€ .gitignore
-â”œâ”€â”€ README.md
-â””â”€â”€ requirements.txt
+│
+├── data/
+│   ├── raw/
+│   │   └── tickets.csv
+│   └── processed/
+│       ├── tickets_cleaned.csv
+│       ├── ticket_features_train.csv
+│       ├── ticket_features_test.csv
+│       └── error_analysis.csv
+│
+├── models/
+│   └── ticket_classifier.joblib
+│
+├── src/
+│   ├── validate_dataset.py
+│   ├── clean_tickets.py
+│   ├── text_features.py
+│   ├── train_model.py
+│   ├── error_analysis.py
+│   └── api.py
+│
+├── tests/
+│   ├── test_clean_tickets.py
+│   ├── test_text_features.py
+│   ├── test_train_model.py
+│   ├── test_error_analysis.py
+│   └── test_api.py
+│
+├── .gitignore
+├── README.md
+└── requirements.txt
 ```
 
+The trained model is generated locally and ignored by Git. It must be generated before starting the prediction API.
 
 ## Setup and Installation
 
@@ -173,7 +186,6 @@ python --version
 
 The expected version is Python 3.11.x.
 
-
 ## Dataset Validation
 
 Run the dataset validation script:
@@ -207,7 +219,7 @@ The cleaning process normalizes Unicode text, converts text to lowercase, and re
 
 ## Text Feature Extraction
 
-The project uses **TF-IDF (Term Frequencyâ€“Inverse Document Frequency)** to convert customer ticket descriptions into numerical features that machine-learning algorithms can process.
+The project uses **TF-IDF (Term Frequency–Inverse Document Frequency)** to convert customer ticket descriptions into numerical features that machine-learning algorithms can process.
 
 Run the feature extraction script:
 
@@ -279,8 +291,8 @@ The latest feature extraction run produced the following results:
 | Training tickets | 96 |
 | Testing tickets | 24 |
 | Training vocabulary features | 916 |
-| Training matrix dimensions | 96 Ã— 916 |
-| Testing matrix dimensions | 24 Ã— 916 |
+| Training matrix dimensions | 96 × 916 |
+| Testing matrix dimensions | 24 × 916 |
 
 The vocabulary contains 916 features because it is learned exclusively from the 96 training tickets. Words appearing only in testing data are not added to the vocabulary.
 
@@ -319,8 +331,8 @@ A scikit-learn Pipeline was used to combine TF-IDF vectorization and classificat
 
 | Model | Mean Accuracy | Accuracy Range |
 |---|---:|---:|
-| DummyClassifier | 15.63% | 15.00%â€“15.79% |
-| Logistic Regression | 68.68% | 57.89%â€“78.95% |
+| DummyClassifier | 15.63% | 15.00%–15.79% |
+| Logistic Regression | 68.68% | 57.89%–78.95% |
 
 Logistic Regression outperformed the baseline in all five folds.
 
@@ -361,7 +373,7 @@ The saved bundle contains:
 
 - `vectorizer`
 - `classifier`
-- 
+
 To regenerate the model, run:
 
 ```bash
@@ -373,7 +385,6 @@ python src/train_model.py
 The dataset contains 120 synthetic support tickets, with only four tickets per category in the holdout test set. Therefore, individual test-set metrics can change significantly with just one incorrect prediction.
 
 Cross-validation provides a broader view of model performance, but the results should still be treated as an initial evaluation rather than evidence of production readiness. Evaluation on a larger dataset containing real workshop tickets would be needed to assess generalization more reliably.
-
 
 ## Error Analysis
 
@@ -487,6 +498,7 @@ The project contains 40 automated tests covering data cleaning, feature extracti
 Error-analysis tests cover successful predictions, empty or invalid data, missing and duplicate ticket IDs, category mismatches, empty ticket text, and error-summary calculations.
 
 Latest test result: **40 passed in 9.17 seconds**.
+
 ## Technologies
 
 ### Currently Used
@@ -501,6 +513,7 @@ Latest test result: **40 passed in 9.17 seconds**.
 - Scikit-learn Pipeline
 - Stratified 5-fold Cross-Validation
 - Joblib
+- Flask
 - Pytest
 
 ### Future Improvements
@@ -509,7 +522,6 @@ Latest test result: **40 passed in 9.17 seconds**.
 - Evaluation using real workshop ticket data
 - Character-level TF-IDF comparison
 - Production monitoring and prediction feedback
-
 
 ## Design Decisions and Trade-offs
 
@@ -601,12 +613,13 @@ The following components have been implemented:
 - Model documentation (`model_card.md`)
 - Project handover documentation (`HANDOVER.md`)
 - Screenshots of the main project components
+- Published end-to-end project demonstration
 
 ### Remaining Work
 
 - Production deployment and evaluation using real workshop customer data.
 - Further testing with spelling variations and unfamiliar ticket descriptions.
-
+- Production monitoring and automated ticket routing.
 
 ## Prediction API
 
@@ -732,9 +745,3 @@ Flask was selected to implement the prediction API because it provides a lightwe
 Its simple routing and request-handling features are sufficient for this single-model classification service.
 
 The trade-off is that Flask does not provide automatic API documentation or built-in request validation comparable to frameworks such as FastAPI. Input validation and error handling are therefore implemented explicitly in the API code.
-
-## Project Demo
-
-An end-to-end screen recording demonstrates the complete AutoFix Workshop support ticket classification workflow, including dataset validation, text cleaning, TF-IDF extraction, model training and evaluation, error analysis, automated tests, and Flask API predictions.
-
-**Watch the project demonstration:** [AutoFix Workshop â€” Project Demo](https://github.com/Muhammad-Hayad/autofix-support-ticket-classifier/releases/tag/v1.0-demo)
