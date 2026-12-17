@@ -1,4 +1,4 @@
-# AutoFix Workshop — Support Ticket Classifier
+# AutoFix Workshop â€” Support Ticket Classifier
 
 ## Project Handover: Completed Work, Limitations, and Next Steps
 
@@ -104,35 +104,35 @@ The initial dataset contains 120 labelled tickets distributed equally across six
 
 ```text
 autofix-support-ticket-classifier/
-│
-├── data/
-│   ├── raw/
-│   │   └── tickets.csv
-│   └── processed/
-│       ├── tickets_cleaned.csv
-│       ├── ticket_features_train.csv
-│       ├── ticket_features_test.csv
-│       └── error_analysis.csv
-│
-├── models/
-│   └── ticket_classifier.joblib  (generated locally; ignored by Git)
-│
-├── src/
-│   ├── validate_dataset.py
-│   ├── clean_tickets.py
-│   ├── text_features.py
-│   ├── train_model.py
-│   └── error_analysis.py
-│
-├── tests/
-│   ├── test_clean_tickets.py
-│   ├── test_text_features.py
-│   ├── test_train_model.py
-│   └── test_error_analysis.py
-│
-├── .gitignore
-├── README.md
-└── requirements.txt
+â”‚
+â”œâ”€â”€ data/
+â”‚   â”œâ”€â”€ raw/
+â”‚   â”‚   â””â”€â”€ tickets.csv
+â”‚   â””â”€â”€ processed/
+â”‚       â”œâ”€â”€ tickets_cleaned.csv
+â”‚       â”œâ”€â”€ ticket_features_train.csv
+â”‚       â”œâ”€â”€ ticket_features_test.csv
+â”‚       â””â”€â”€ error_analysis.csv
+â”‚
+â”œâ”€â”€ models/
+â”‚   â””â”€â”€ ticket_classifier.joblib  (generated locally; ignored by Git)
+â”‚
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ validate_dataset.py
+â”‚   â”œâ”€â”€ clean_tickets.py
+â”‚   â”œâ”€â”€ text_features.py
+â”‚   â”œâ”€â”€ train_model.py
+â”‚   â””â”€â”€ error_analysis.py
+â”‚
+â”œâ”€â”€ tests/
+â”‚   â”œâ”€â”€ test_clean_tickets.py
+â”‚   â”œâ”€â”€ test_text_features.py
+â”‚   â”œâ”€â”€ test_train_model.py
+â”‚   â””â”€â”€ test_error_analysis.py
+â”‚
+â”œâ”€â”€ .gitignore
+â”œâ”€â”€ README.md
+â””â”€â”€ requirements.txt
 ```
 
 
@@ -207,7 +207,7 @@ The cleaning process normalizes Unicode text, converts text to lowercase, and re
 
 ## Text Feature Extraction
 
-The project uses **TF-IDF (Term Frequency–Inverse Document Frequency)** to convert customer ticket descriptions into numerical features that machine-learning algorithms can process.
+The project uses **TF-IDF (Term Frequencyâ€“Inverse Document Frequency)** to convert customer ticket descriptions into numerical features that machine-learning algorithms can process.
 
 Run the feature extraction script:
 
@@ -279,8 +279,8 @@ The latest feature extraction run produced the following results:
 | Training tickets | 96 |
 | Testing tickets | 24 |
 | Training vocabulary features | 916 |
-| Training matrix dimensions | 96 × 916 |
-| Testing matrix dimensions | 24 × 916 |
+| Training matrix dimensions | 96 Ã— 916 |
+| Testing matrix dimensions | 24 Ã— 916 |
 
 The vocabulary contains 916 features because it is learned exclusively from the 96 training tickets. Words appearing only in testing data are not added to the vocabulary.
 
@@ -319,8 +319,8 @@ A scikit-learn Pipeline was used to combine TF-IDF vectorization and classificat
 
 | Model | Mean Accuracy | Accuracy Range |
 |---|---:|---:|
-| DummyClassifier | 15.63% | 15.00%–15.79% |
-| Logistic Regression | 68.68% | 57.89%–78.95% |
+| DummyClassifier | 15.63% | 15.00%â€“15.79% |
+| Logistic Regression | 68.68% | 57.89%â€“78.95% |
 
 Logistic Regression outperformed the baseline in all five folds.
 
@@ -737,5 +737,4 @@ The trade-off is that Flask does not provide automatic API documentation or buil
 
 An end-to-end screen recording demonstrates the complete AutoFix Workshop support ticket classification workflow, including dataset validation, text cleaning, TF-IDF extraction, model training and evaluation, error analysis, automated tests, and Flask API predictions.
 
-**Watch the project demonstration:** [AutoFix Workshop — Project Demo](https://github.com/Muhammad-Hayad/autofix-support-ticket-classifier/releases/tag/v1.0-demo)
-
+**Watch the project demonstration:** [AutoFix Workshop â€” Project Demo](https://github.com/Muhammad-Hayad/autofix-support-ticket-classifier/releases/tag/v1.0-demo)
