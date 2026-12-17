@@ -1,5 +1,29 @@
 # AutoFix Workshop — Support Ticket Classifier
 
+## Project Handover: Completed Work, Limitations, and Next Steps
+
+### What Was Done
+- Created an end-to-end automotive support ticket classification system.
+- Generated and validated a dataset of 120 synthetic workshop tickets across six categories.
+- Implemented text cleaning and TF-IDF feature extraction.
+- Trained and evaluated a Logistic Regression classifier against a DummyClassifier baseline.
+- Added cross-validation, error analysis, and automated tests (40 passing).
+- Developed a Flask REST API for ticket predictions.
+- Documented installation, setup, usage, screenshots, model results, and design decisions.
+- Recorded and published an end-to-end project demonstration: [Watch the AutoFix Workshop Demo](https://github.com/Muhammad-Hayad/autofix-support-ticket-classifier/releases/tag/v1.0-demo).
+
+### What Was Left Out
+- Evaluation using real workshop customer data.
+- Character-level TF-IDF comparison.
+- Production deployment, monitoring, and automated ticket routing.
+
+### What I Would Do Next
+- Collect real workshop support tickets and evaluate the model on them.
+- Test performance with spelling mistakes and unfamiliar descriptions.
+- Compare word-level and character-level TF-IDF.
+- Deploy the API after further validation.
+- Introduce human review and prediction monitoring.
+
 ## Project Overview
 
 AutoFix Workshop needs a machine-learning system that can automatically classify customer support tickets into relevant categories.
@@ -580,8 +604,8 @@ The following components have been implemented:
 
 ### Remaining Work
 
-- Record and include a short end-to-end project demonstration or provide a verified published result.
-
+- Production deployment and evaluation using real workshop customer data.
+- Further testing with spelling variations and unfamiliar ticket descriptions.
 
 
 ## Prediction API
@@ -715,21 +739,3 @@ An end-to-end screen recording demonstrates the complete AutoFix Workshop suppor
 
 **Watch the project demonstration:** [AutoFix Workshop — Project Demo](https://github.com/Muhammad-Hayad/autofix-support-ticket-classifier/releases/tag/v1.0-demo)
 
-## Project Handover Summary
-
-### Completed
-- Built an end-to-end support ticket classification system.
-- Implemented dataset validation, text cleaning, TF-IDF feature extraction, model training, evaluation, and error analysis.
-- Developed a Flask API for ticket predictions.
-- Added automated tests, screenshots, a model card, and project documentation.
-
-### Left Out
-- Evaluation using real workshop customer data.
-- Character-level TF-IDF comparison.
-- Production deployment, monitoring, and automated ticket routing.
-
-### Recommended Next Steps
-- Collect and evaluate real workshop ticket data.
-- Test model performance on spelling mistakes and unfamiliar ticket descriptions.
-- Deploy the API after further validation.
-- Introduce human review and prediction monitoring.
